@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#8b1a2b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Adviento">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#5a0f1c;--bg2:#2b0710;--gold:#f5d58a;--card:#8b1a2b;--card2:#b3263b;--txt:#fff4e6}
@@ -24,6 +28,9 @@ header p{margin:8px auto 0;max-width:520px;opacity:.9;line-height:1.5}
 .door.today{animation:pulse 1.6s infinite}
 .door.open{background:rgba(245,213,138,.14);color:var(--txt);border-style:dashed}
 .door.locked{opacity:.55}
+.door:focus-visible,.b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hint{margin:6px auto 0;font-size:.85rem;opacity:.8}
+@media (prefers-reduced-motion:reduce){.snow,.door.today,.box{animation:none!important}.snow i{animation:none!important}}
 .door.special{border-color:#fff;background:linear-gradient(145deg,#d4a017,#8b1a2b)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #f5d58a99}50%{box-shadow:0 0 0 10px #f5d58a00}}
 .shake{animation:shake .4s}
@@ -37,7 +44,7 @@ header p{margin:8px auto 0;max-width:520px;opacity:.9;line-height:1.5}
 .box h2{font-family:'Dancing Script',cursive,Georgia;font-size:2rem;margin:6px 0;color:var(--card)}
 .box p{line-height:1.55;margin:8px 0}
 .box .quote{font-style:italic;color:#6b1626}
-.box img{width:100%;border-radius:14px;margin:10px 0 4px;display:block}
+.box img{max-width:100%;max-height:55vh;width:auto;height:auto;border-radius:14px;margin:10px auto 4px;display:block;box-shadow:0 3px 10px #0003}
 .btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 button.b{font:600 .95rem 'Playfair Display',Georgia,serif;border:0;border-radius:24px;padding:10px 18px;cursor:pointer}
 .b.main{background:var(--card);color:var(--gold)}.b.alt{background:#0000;border:1.5px solid var(--card);color:var(--card)}
@@ -56,11 +63,12 @@ header,.grid,footer{position:relative;z-index:1}
   <h1>Para Sheila, mi amor</h1>
   <p>25 días, 25 sorpresas. Una puerta cada día de diciembre, hechas con todo mi cariño. ❤️</p>
   <div class="progress" id="prog"></div>
+  <div class="hint" id="hint"></div>
 </header>
 <main class="grid" id="grid"></main>
 <footer>Hecho con amor para ti · 17/02/2023 → siempre</footer>
 
-<div id="modal"><div class="box" id="box"></div></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 
 <script>
 // ====== CONTENIDO ======
@@ -118,15 +126,19 @@ function render(){
     (function(d,b,locked){b.onclick=function(){
       if(locked){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
         showMsg('Todavía no, amor 😘','Esta puerta se abre el '+d+' de diciembre. ¡Un poquito de paciencia!');return}
-      open(d)}})(d,b,locked);
+      openDoor(d)}})(d,b,locked);
+    b.setAttribute('aria-label','Día '+d+(isOpen?', abierto':locked?', bloqueado':', disponible'));
     g.appendChild(b);
   }
   document.getElementById('prog').textContent='Has abierto '+n+' de 25 sorpresas';
+  var h=document.getElementById('hint'), pend=0, first=0;
+  for(var k=1;k<=Math.min(t,25);k++){if(!opened[k]){pend++;if(!first)first=k}}
+  h.textContent=t===0?'Empieza el 1 de diciembre 🎄':pend?(pend===1?'Te espera la puerta '+first+' 🎁':'Tienes '+pend+' puertas esperándote 🎁'):(t<25?'Mañana, una sorpresa nueva ✨':'Has abierto todas. Te quiero ❤️');
 }
 function show(html){var m=document.getElementById('modal');document.getElementById('box').innerHTML=html;m.classList.add('on')}
-function close(){document.getElementById('modal').classList.remove('on')}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
 function showMsg(h,x){show('<h2>'+h+'</h2><p>'+x+'</p><div class="btns"><button class="b main" onclick="closeM()">Vale</button></div>')}
-function open(d){
+function openDoor(d){
   var c=D[d]; opened[d]=1; sv('adv_open_v2',opened);
   var imgs=(c.p||[]).map(function(p){return '<img src="img/'+p+'.jpg" alt="Nosotros" loading="lazy">'}).join('');
   var btn=c.t==='vale'||c.t==='beso'||c.t==='dulce'
@@ -136,8 +148,9 @@ function open(d){
 }
 function redeem(d){redeemed[d]=!redeemed[d];sv('adv_redeem_v2',redeemed);
   var r=document.getElementById('rd');r.className='b '+(redeemed[d]?'done':'alt');r.textContent=redeemed[d]?'✅ Canjeado':'Canjear este vale';render()}
-function closeM(){close()}
-document.getElementById('modal').onclick=function(e){if(e.target===this)close()};
+function closeM(){closeModal()}
+document.getElementById('modal').onclick=function(e){if(e.target===this)closeModal()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 function hearts(){for(var i=0;i<22;i++){(function(i){setTimeout(function(){var h=document.createElement('div');h.textContent='❤️';
   h.style.cssText='position:fixed;bottom:-30px;left:'+Math.random()*100+'vw;font-size:'+(18+Math.random()*22)+'px;z-index:20;pointer-events:none;transition:transform 3s ease-out,opacity 3s';
   document.body.appendChild(h);requestAnimationFrame(function(){h.style.transform='translateY(-'+(60+Math.random()*50)+'vh)';h.style.opacity='0'});
