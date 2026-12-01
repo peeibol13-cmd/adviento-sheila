@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adviento para Sheila ❤️</title>
+<meta name="theme-color" content="#8b1a2b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#5a0f1c;--bg2:#2b0710;--gold:#f5d58a;--card:#8b1a2b;--card2:#b3263b;--txt:#fff4e6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0%,var(--bg1),var(--bg2));color:var(--txt);font-family:'Playfair Display',Georgia,serif;padding:env(safe-area-inset-top) 14px calc(30px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:34px 10px 14px}
+h1{font-family:'Dancing Script',cursive,Georgia;font-size:clamp(2.4rem,9vw,4rem);margin:0;color:var(--gold);font-weight:600}
+header p{margin:8px auto 0;max-width:520px;opacity:.9;line-height:1.5}
+.progress{margin:14px auto 0;font-size:.9rem;color:var(--gold)}
+.grid{max-width:760px;margin:18px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.door{aspect-ratio:1;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(145deg,var(--card2),var(--card));color:var(--gold);font:700 1.8rem 'Playfair Display',Georgia,serif;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 14px #0006}
+.door:active{transform:scale(.95)}
+.door small{display:block;font-size:1rem;margin-top:2px}
+.door.today{animation:pulse 1.6s infinite}
+.door.open{background:rgba(245,213,138,.14);color:var(--txt);border-style:dashed}
+.door.locked{opacity:.55}
+.door.special{border-color:#fff;background:linear-gradient(145deg,#d4a017,#8b1a2b)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #f5d58a99}50%{box-shadow:0 0 0 10px #f5d58a00}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10;overflow-y:auto}
+#modal.on{display:flex}
+.box{background:linear-gradient(160deg,#fff4e6,#f6dcc0);color:#3a0a14;border-radius:20px;max-width:440px;width:100%;padding:22px 20px;text-align:center;max-height:92vh;overflow-y:auto;animation:pop .35s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.box .day{color:var(--card);font-weight:700;letter-spacing:.12em;font-size:.8rem}
+.box .tag{display:inline-block;background:var(--card);color:var(--gold);border-radius:20px;padding:3px 12px;font-size:.78rem;margin:6px 0}
+.box h2{font-family:'Dancing Script',cursive,Georgia;font-size:2rem;margin:6px 0;color:var(--card)}
+.box p{line-height:1.55;margin:8px 0}
+.box .quote{font-style:italic;color:#6b1626}
+.box img{width:100%;border-radius:14px;margin:10px 0 4px;display:block}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+button.b{font:600 .95rem 'Playfair Display',Georgia,serif;border:0;border-radius:24px;padding:10px 18px;cursor:pointer}
+.b.main{background:var(--card);color:var(--gold)}.b.alt{background:#0000;border:1.5px solid var(--card);color:var(--card)}
+.b.done{background:#2e7d4f;color:#fff}
+footer{text-align:center;margin-top:24px;font-size:.85rem;opacity:.75}
+footer a{color:var(--gold);cursor:pointer;text-decoration:underline}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;color:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+header,.grid,footer{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header>
+  <h1>Para Sheila, mi amor</h1>
+  <p>25 días, 25 sorpresas. Una puerta cada día de diciembre, hechas con todo mi cariño. ❤️</p>
+  <div class="progress" id="prog"></div>
+</header>
+<main class="grid" id="grid"></main>
+<footer>Hecho con amor para ti · 17/12/2023 → siempre<br><a id="test">modo prueba (ver todos los días)</a></footer>
+
+<div id="modal"><div class="box" id="box"></div></div>
+
+<script>
+// ====== CONTENIDO ======
+// type: vale | beso | dulce | frase | especial
+var D = {
+1:{t:'beso',h:'Un beso de los largos',x:'Vale por un beso de los de no acabar nunca. Cuando tú quieras, amor.',q:'Empieza diciembre y yo empiezo contigo, como siempre.',p:['f2']},
+2:{t:'dulce',h:'Unos chocolates',x:'Vale por unos chocolates para ti solita (y si me das uno, te lo agradezco).',q:'Eres lo más dulce que me ha pasado.'},
+3:{t:'vale',h:'Peli y manta',x:'Vale por una tarde de peli, manta y abrazos. La película la eliges tú.',q:'Mi sitio favorito es a tu lado.'},
+4:{t:'vale',h:'Tarde de billar 🎱',x:'Vale por una tarde de billar cuando tú quieras. Prometo no ganarte… mucho.',q:'Contigo hasta perder es ganar.',p:['f1']},
+5:{t:'frase',h:'Una cosa que te quiero decir',x:'Gracias por aguantarme, por reírte conmigo y por quedarte.',q:'Cada día contigo es mi día favorito.'},
+6:{t:'vale',h:'Masaje de 15 minutos',x:'Vale por un masaje de 15 minutos sin quejarme y sin mirar el móvil.',q:'Tus manos en mi mano, y el mundo se calla.'},
+7:{t:'vale',h:'A la montaña ⛰️',x:'Vale por una salida a la montaña cuando tú quieras. Tú pones el día, yo pongo el bocadillo.',q:'Contigo hasta la cuesta más larga se hace corta.'},
+8:{t:'vale',h:'Desayuno en la cama',x:'Vale por un desayuno para ti, preparado por mí, a la hora que tú digas.',q:'Despertarme contigo es mi parte favorita del día.'},
+9:{t:'frase',h:'Tus ojos, amor',x:'Podría mirarte todo el día y aun así me faltaría tiempo.',q:'Eres la razón por la que sonrío sin darme cuenta.',p:['f13']},
+10:{t:'vale',h:'Abrazo de 5 minutos',x:'Vale por un abrazo de 5 minutos, sin soltar y sin prisa.',q:'Entre tus brazos todo está bien.'},
+11:{t:'vale',h:'Tú eliges la cena',x:'Vale por elegir dónde cenamos. Yo invito, tú decides.',q:'Contigo hasta una hamburguesa sabe a cita.',p:['f0']},
+12:{t:'vale',h:'La razón siempre',x:'Vale por darte la razón en una discusión (aunque no la tengas 😜).',q:'Ni enfadada dejas de ser lo más bonito que veo.'},
+13:{t:'vale',h:'Paseo de la mano',x:'Vale por un paseo largo de la mano, sin rumbo y sin hora de vuelta.',q:'Si es contigo, cualquier camino me gusta.'},
+14:{t:'dulce',h:'Unos bombones',x:'Vale por una caja de bombones. Y por verte comerlos, que es mi parte favorita.',q:'Con lo loca y lo bonita que eres, no cambies nunca.',p:['f6']},
+15:{t:'vale',h:'Plan sorpresa',x:'Vale por un plan sorpresa organizado por mí. No preguntes, solo ven.',q:'Me encanta inventar cosas para verte feliz.'},
+16:{t:'frase',h:'Mañana es nuestro día',x:'Mañana hacemos años, amor. Hoy solo quería decirte que estoy muy emocionado.',q:'Cuenta atrás para el mejor día del mes.'},
+17:{t:'especial',h:'¡Feliz aniversario, amor! 💍',x:'Un 17 de diciembre de 2023 empezó lo mejor que me ha pasado. Gracias por cada risa, cada abrazo y cada día desde entonces.',q:'Te quiero hoy, mañana y todos los 17 que nos queden.',p:['f3','f4']},
+18:{t:'vale',h:'Tarde de lo que quieras',x:'Vale por una tarde entera de lo que tú quieras. Sin quejas y sin prisas.',q:'Tu felicidad es mi plan favorito.'},
+19:{t:'dulce',h:'Merienda de las tuyas',x:'Vale por una merienda con tu bebida favorita, esa que tanto te gusta.',q:'Eres mi antojo favorito.',p:['f20']},
+20:{t:'frase',h:'Tan bonita',x:'A veces te miro y no me creo que seas mía.',q:'Divertida, preciosa y mía. Qué suerte la mía.',p:['f21']},
+21:{t:'vale',h:'Noche de pizza y peli',x:'Vale por una noche de pizza, peli y cero planes más.',q:'Mi plan favorito eres tú.'},
+22:{t:'beso',h:'Un beso donde quieras',x:'Vale por un beso en el sitio que tú elijas. Y en el momento que tú elijas.',q:'Tus besos son mi Navidad todo el año.',p:['f15']},
+23:{t:'vale',h:'Cita de las de antes',x:'Vale por una cita como las de los principios: nervios, ganas y mariposas.',q:'Sigo teniendo mariposas cada vez que te veo.'},
+24:{t:'especial',h:'Nochebuena contigo 🎄',x:'Vale por un abrazo eterno. Lo único que quiero esta noche es estar contigo.',q:'Mi mejor regalo eres tú, siempre.'},
+25:{t:'especial',h:'¡Feliz Navidad, amor! 🎁',x:'Gracias por este año, por este diciembre y por ser mi persona. Te quiero muchísimo, Sheila.',q:'Esto no se acaba aquí: lo mejor está por venir.',p:['f12']}
+};
+var TAGS={vale:'🎟️ VALE',beso:'💋 BESO',dulce:'🍫 DULCE',frase:'💌 PARA TI',especial:'✨ ESPECIAL'};
+var YEAR=2026, MONTH=11; // diciembre
+var testMode=false, opened={}, redeemed={};
+function ld(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+opened=ld('adv_open'); redeemed=ld('adv_redeem');
+
+function today(){var n=new Date();
+  if(n.getFullYear()>YEAR) return 99;
+  if(n.getFullYear()===YEAR && n.getMonth()===MONTH) return n.getDate();
+  if(n.getFullYear()===YEAR && n.getMonth()>MONTH) return 99;
+  return 0;}
+function render(){
+  var t=testMode?99:today(), g=document.getElementById('grid'); g.innerHTML='';
+  var n=0;
+  for(var d=1;d<=25;d++){
+    var b=document.createElement('button'); b.className='door';
+    var isOpen=!!opened[d], locked=d>t;
+    if(isOpen){b.classList.add('open');n++}
+    if(locked)b.classList.add('locked');
+    if(d===t && !isOpen)b.classList.add('today');
+    if(D[d].t==='especial'&&!isOpen)b.classList.add('special');
+    b.innerHTML=d+(isOpen?'<small>'+(redeemed[d]?'✅':'❤️')+'</small>':locked?'<small>🔒</small>':'<small>🎁</small>');
+    (function(d,b,locked){b.onclick=function(){
+      if(locked){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+        showMsg('Todavía no, amor 😘','Esta puerta se abre el '+d+' de diciembre. ¡Un poquito de paciencia!');return}
+      open(d)}})(d,b,locked);
+    g.appendChild(b);
+  }
+  document.getElementById('prog').textContent='Has abierto '+n+' de 25 sorpresas';
+}
+function show(html){var m=document.getElementById('modal');document.getElementById('box').innerHTML=html;m.classList.add('on')}
+function close(){document.getElementById('modal').classList.remove('on')}
+function showMsg(h,x){show('<h2>'+h+'</h2><p>'+x+'</p><div class="btns"><button class="b main" onclick="closeM()">Vale</button></div>')}
+function open(d){
+  var c=D[d]; opened[d]=1; sv('adv_open',opened);
+  var imgs=(c.p||[]).map(function(p){return '<img src="img/'+p+'.jpg" alt="Nosotros" loading="lazy">'}).join('');
+  var btn=c.t==='vale'||c.t==='beso'||c.t==='dulce'
+    ? '<button class="b '+(redeemed[d]?'done':'alt')+'" id="rd" onclick="redeem('+d+')">'+(redeemed[d]?'✅ Canjeado':'Canjear este vale')+'</button>':'';
+  show('<div class="day">DÍA '+d+' · DICIEMBRE</div><span class="tag">'+TAGS[c.t]+'</span><h2>'+c.h+'</h2>'+imgs+'<p>'+c.x+'</p><p class="quote">“'+c.q+'”</p><div class="btns">'+btn+'<button class="b main" onclick="closeM()">Cerrar</button></div>');
+  render(); if(c.t==='especial')hearts();
+}
+function redeem(d){redeemed[d]=!redeemed[d];sv('adv_redeem',redeemed);
+  var r=document.getElementById('rd');r.className='b '+(redeemed[d]?'done':'alt');r.textContent=redeemed[d]?'✅ Canjeado':'Canjear este vale';render()}
+function closeM(){close()}
+document.getElementById('modal').onclick=function(e){if(e.target===this)close()};
+document.getElementById('test').onclick=function(){testMode=!testMode;this.textContent=testMode?'salir del modo prueba':'modo prueba (ver todos los días)';render()};
+function hearts(){for(var i=0;i<22;i++){(function(i){setTimeout(function(){var h=document.createElement('div');h.textContent='❤️';
+  h.style.cssText='position:fixed;bottom:-30px;left:'+Math.random()*100+'vw;font-size:'+(18+Math.random()*22)+'px;z-index:20;pointer-events:none;transition:transform 3s ease-out,opacity 3s';
+  document.body.appendChild(h);requestAnimationFrame(function(){h.style.transform='translateY(-'+(60+Math.random()*50)+'vh)';h.style.opacity='0'});
+  setTimeout(function(){h.remove()},3200)},i*90)})(i)}}
+(function(){var s=document.getElementById('snow');for(var i=0;i<28;i++){var f=document.createElement('i');f.textContent='❄';
+  f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*12)+'s';s.appendChild(f)}})();
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
