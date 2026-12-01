@@ -97,7 +97,7 @@ var YEAR=2026, MONTH=11; // diciembre
 var testMode=false, opened={}, redeemed={};
 function ld(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-opened=ld('adv_open'); redeemed=ld('adv_redeem');
+opened=ld('adv_open_v2'); redeemed=ld('adv_redeem_v2');
 
 function today(){var n=new Date();
   if(n.getFullYear()>YEAR) return 99;
@@ -127,14 +127,14 @@ function show(html){var m=document.getElementById('modal');document.getElementBy
 function close(){document.getElementById('modal').classList.remove('on')}
 function showMsg(h,x){show('<h2>'+h+'</h2><p>'+x+'</p><div class="btns"><button class="b main" onclick="closeM()">Vale</button></div>')}
 function open(d){
-  var c=D[d]; opened[d]=1; sv('adv_open',opened);
+  var c=D[d]; opened[d]=1; sv('adv_open_v2',opened);
   var imgs=(c.p||[]).map(function(p){return '<img src="img/'+p+'.jpg" alt="Nosotros" loading="lazy">'}).join('');
   var btn=c.t==='vale'||c.t==='beso'||c.t==='dulce'
     ? '<button class="b '+(redeemed[d]?'done':'alt')+'" id="rd" onclick="redeem('+d+')">'+(redeemed[d]?'✅ Canjeado':'Canjear este vale')+'</button>':'';
   show('<div class="day">DÍA '+d+' · DICIEMBRE</div><span class="tag">'+TAGS[c.t]+'</span><h2>'+c.h+'</h2>'+imgs+'<p>'+c.x+'</p><p class="quote">“'+c.q+'”</p><div class="btns">'+btn+'<button class="b main" onclick="closeM()">Cerrar</button></div>');
   render(); if(c.t==='especial')hearts();
 }
-function redeem(d){redeemed[d]=!redeemed[d];sv('adv_redeem',redeemed);
+function redeem(d){redeemed[d]=!redeemed[d];sv('adv_redeem_v2',redeemed);
   var r=document.getElementById('rd');r.className='b '+(redeemed[d]?'done':'alt');r.textContent=redeemed[d]?'✅ Canjeado':'Canjear este vale';render()}
 function closeM(){close()}
 document.getElementById('modal').onclick=function(e){if(e.target===this)close()};
