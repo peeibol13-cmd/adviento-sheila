@@ -58,7 +58,7 @@ header,.grid,footer{position:relative;z-index:1}
   <div class="progress" id="prog"></div>
 </header>
 <main class="grid" id="grid"></main>
-<footer>Hecho con amor para ti · 17/12/2023 → siempre<br><a id="test">modo prueba (ver todos los días)</a></footer>
+<footer>Hecho con amor para ti · 17/02/2023 → siempre</footer>
 
 <div id="modal"><div class="box" id="box"></div></div>
 
@@ -78,15 +78,15 @@ var D = {
 10:{t:'vale',h:'Abrazo de 5 minutos',x:'Vale por un abrazo de 5 minutos, sin soltar y sin prisa.',q:'Entre tus brazos todo está bien.'},
 11:{t:'vale',h:'Tú eliges la cena',x:'Vale por elegir dónde cenamos. Yo invito, tú decides.',q:'Contigo hasta una hamburguesa sabe a cita.',p:['f0']},
 12:{t:'vale',h:'La razón siempre',x:'Vale por darte la razón en una discusión (aunque no la tengas 😜).',q:'Ni enfadada dejas de ser lo más bonito que veo.'},
-13:{t:'vale',h:'Paseo de la mano',x:'Vale por un paseo largo de la mano, sin rumbo y sin hora de vuelta.',q:'Si es contigo, cualquier camino me gusta.'},
+13:{t:'vale',h:'Pintarnos uno al otro 🎨',x:'Vale por una tarde pintándonos el uno al otro. Sin miedo a mancharnos y con muchas risas.',q:'Contigo hasta hacer el tonto es mi plan favorito.'},
 14:{t:'dulce',h:'Unos bombones',x:'Vale por una caja de bombones. Y por verte comerlos, que es mi parte favorita.',q:'Con lo loca y lo bonita que eres, no cambies nunca.',p:['f6']},
-15:{t:'vale',h:'Plan sorpresa',x:'Vale por un plan sorpresa organizado por mí. No preguntes, solo ven.',q:'Me encanta inventar cosas para verte feliz.'},
-16:{t:'frase',h:'Mañana es nuestro día',x:'Mañana hacemos años, amor. Hoy solo quería decirte que estoy muy emocionado.',q:'Cuenta atrás para el mejor día del mes.'},
-17:{t:'especial',h:'¡Feliz aniversario, amor! 💍',x:'Un 17 de diciembre de 2023 empezó lo mejor que me ha pasado. Gracias por cada risa, cada abrazo y cada día desde entonces.',q:'Te quiero hoy, mañana y todos los 17 que nos queden.',p:['f3','f4']},
-18:{t:'vale',h:'Tarde de lo que quieras',x:'Vale por una tarde entera de lo que tú quieras. Sin quejas y sin prisas.',q:'Tu felicidad es mi plan favorito.'},
+15:{t:'vale',h:'Noche de GTA 🎮',x:'Vale por una noche de GTA juntos. Tú eliges la misión y yo hago de copiloto.',q:'Me encanta compartir hasta el mando contigo.'},
+16:{t:'frase',h:'Mañana es nuestro día',x:'Mañana hacemos 3 años y 10 meses, amor. Hoy solo quería decirte que estoy muy emocionado.',q:'Cuenta atrás para el mejor día del mes.'},
+17:{t:'especial',h:'¡Feliz mesiversario, amor! 💍',x:'Un 17 de febrero de 2023 empezó lo mejor que me ha pasado. Hoy hacemos 3 años y 10 meses, y gracias a ti cada día ha valido la pena.',q:'Te quiero hoy, mañana y todos los 17 que nos queden.',p:['f3','f4']},
+18:{t:'vale',h:'Tarde de Minecraft ⛏️',x:'Vale por una tarde de Minecraft juntos. Tú mandas: construimos, exploramos o hacemos lo que quieras.',q:'Contigo hasta el mundo de cuadrados es bonito.'},
 19:{t:'dulce',h:'Merienda de las tuyas',x:'Vale por una merienda con tu bebida favorita, esa que tanto te gusta.',q:'Eres mi antojo favorito.',p:['f20']},
 20:{t:'frase',h:'Tan bonita',x:'A veces te miro y no me creo que seas mía.',q:'Divertida, preciosa y mía. Qué suerte la mía.',p:['f21']},
-21:{t:'vale',h:'Noche de pizza y peli',x:'Vale por una noche de pizza, peli y cero planes más.',q:'Mi plan favorito eres tú.'},
+21:{t:'vale',h:'Cena de kebab 🌯',x:'Vale por una cena de kebab, el que tú quieras y con todo. Invito yo.',q:'Mi plan favorito eres tú, y el kebab, un poquito también.'},
 22:{t:'beso',h:'Un beso donde quieras',x:'Vale por un beso en el sitio que tú elijas. Y en el momento que tú elijas.',q:'Tus besos son mi Navidad todo el año.',p:['f15']},
 23:{t:'vale',h:'Cita de las de antes',x:'Vale por una cita como las de los principios: nervios, ganas y mariposas.',q:'Sigo teniendo mariposas cada vez que te veo.'},
 24:{t:'especial',h:'Nochebuena contigo 🎄',x:'Vale por un abrazo eterno. Lo único que quiero esta noche es estar contigo.',q:'Mi mejor regalo eres tú, siempre.'},
@@ -138,7 +138,6 @@ function redeem(d){redeemed[d]=!redeemed[d];sv('adv_redeem',redeemed);
   var r=document.getElementById('rd');r.className='b '+(redeemed[d]?'done':'alt');r.textContent=redeemed[d]?'✅ Canjeado':'Canjear este vale';render()}
 function closeM(){close()}
 document.getElementById('modal').onclick=function(e){if(e.target===this)close()};
-document.getElementById('test').onclick=function(){testMode=!testMode;this.textContent=testMode?'salir del modo prueba':'modo prueba (ver todos los días)';render()};
 function hearts(){for(var i=0;i<22;i++){(function(i){setTimeout(function(){var h=document.createElement('div');h.textContent='❤️';
   h.style.cssText='position:fixed;bottom:-30px;left:'+Math.random()*100+'vw;font-size:'+(18+Math.random()*22)+'px;z-index:20;pointer-events:none;transition:transform 3s ease-out,opacity 3s';
   document.body.appendChild(h);requestAnimationFrame(function(){h.style.transform='translateY(-'+(60+Math.random()*50)+'vh)';h.style.opacity='0'});
